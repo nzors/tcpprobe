@@ -49,9 +49,18 @@ min 1.83 ms  mean 1.95 ms  p95 2.07 ms  max 2.07 ms
 
 ## JSON report
 
-`--json` replaces the table with a single document: `generated`, `workers`,
-`timeout_ms`, `summary`, and `results[]` with `target`, `ok`, `latency_ms` and
-`error` for failed dials.
+`--json` replaces the table with one indented document:
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `generated` | RFC 3339 time | probe start, UTC |
+| `workers` | integer | worker count for the run |
+| `timeout_ms` | number | per-dial timeout in milliseconds |
+| `summary` | object | `total`, `ok`, `failed`, `min_ms`, `max_ms`, `mean_ms`, `p95_ms` |
+| `results` | array | one entry per target |
+
+Each result carries `target`, `ok` and `latency_ms` in milliseconds; `error`
+appears only when the dial failed.
 
 ```
 ./tcpprobe targets.txt --json > probe-7732791.json
